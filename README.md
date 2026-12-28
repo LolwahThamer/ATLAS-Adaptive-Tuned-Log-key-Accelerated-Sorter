@@ -1,7 +1,5 @@
 # ATLAS: An Adaptive Tuned Log-key Accelerated Sorter for High-Scale Processing
 
-[![tests](https://github.com/LolwahThamer/ATLAS-Adaptive-Tuned-Log-key-Accelerated-Sorter/actions/workflows/tests.yml/badge.svg)](https://github.com/LolwahThamer/ATLAS-Adaptive-Tuned-Log-key-Accelerated-Sorter/actions/workflows/tests.yml)
-
 ATLAS is a stable C++17 radix sort for the integer keys found in logs, such as timestamps, IPv4 addresses and user IDs. A millisecond timestamp is stored in 64 bits, but within one day only 27 of them matter. ATLAS works that out before it starts and skips the rest.
 
 **[Race it against std::sort in your browser](https://lolwahthamer.github.io/ATLAS-Adaptive-Tuned-Log-key-Accelerated-Sorter/)**
@@ -82,4 +80,4 @@ docs/      the interactive page, served by GitHub Pages
 
 ## Authors
 
-Lolwah Thamer Alenezi, Nourah Almutairi and Farah Alhayek. Built for CCS 501 at Abdullah Al Salem University, 2026.
+Lolwah Thamer Alenezi, Nourah Almutairi and Farah Alhayek.
