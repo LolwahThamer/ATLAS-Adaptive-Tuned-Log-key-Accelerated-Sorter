@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS: An Adaptive Tuned Log-key Accelerated Sorter for High-Scale Processing</title>
+<meta name="description" content="A stable C++17 radix sort that skips the bits that never change. Race it against std::sort in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23005f73'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='4' height='20'/%3E%3Crect x='14' y='12' width='4' height='14'/%3E%3Crect x='22' y='18' width='4' height='8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top">ATLAS <span>Adaptive Tuned Log-key Accelerated Sorter</span></a>
+  <nav><a href="#results">Results</a><a href="#how">How it works</a><a href="https://github.com/LolwahThamer/ATLAS-Adaptive-Tuned-Log-key-Accelerated-Sorter">Code</a></nav>
+</header>
+
+<main id="top">
+  <section class="intro">
+    <h1>Sort only the bits that change</h1>
+    <p>Server logs are full of integer keys such as timestamps, IP addresses and user IDs. ATLAS is a stable C++17 radix sort that finds the bits those keys share and doesn't spend time on them.</p>
+  </section>
+
+  <section class="bench" aria-label="Interactive benchmark">
+    <div class="controls">
+      <fieldset id="inputs"><legend>Keys to sort</legend></fieldset>
+    </div>
+
+    <div class="cardwrap">
+      <div class="cardhead">
+        <p id="summary" aria-live="polite">Loading the C++ code…</p>
+        <label id="subtract" hidden><input type="checkbox" checked> Subtract the smallest key</label>
+      </div>
+      <div class="scroll"><div id="card" role="img" aria-label="Bits of eight sample keys"></div></div>
+      <p class="key"><span><i class="hole on"></i>1</span><span><i class="hole"></i>0</span><span><i class="hole skip"></i>not sorted by ATLAS</span></p>
+    </div>
+
+    <div class="race">
+      <div class="racebar">
+        <label>How many <select id="size"><option value="500000">500,000</option><option value="1000000" selected>1,000,000</option><option value="4000000">4,000,000</option></select></label>
+        <button id="go" disabled>Race the three sorts</button>
+      </div>
+      <div id="lanes"></div>
+      <p id="verdict" aria-live="polite">This runs the project's C++ code on your own device, compiled to WebAssembly.</p>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Desktop results</h2>
+    <p>Median times from the native benchmark: one thread, <code>g++ -O2</code>, Intel Core Ultra 7 265K. Bars within each group share a scale, so compare lengths inside a group.</p>
+    <fieldset id="sizes" class="chips"><legend>Number of keys</legend></fieldset>
+    <div id="chart"></div>
+    <p id="note"></p>
+    <details><summary>Show speedups at every size</summary><div class="scroll"><table id="table"></table></div></details>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p>A classical radix sort reads the array twice in every pass and always works through every digit of the key. ATLAS plans first, in this order:</p>
+    <ol>
+      <li><b>Leave early.</b> Small inputs go to insertion sort or <code>std::stable_sort</code>. Inputs that are already in order return after one read.</li>
+      <li><b>Shrink the range.</b> A sample of 256 keys shows whether the range is narrow. If subtracting the smallest key saves a pass, ATLAS does it.</li>
+      <li><b>Choose the digit width.</b> Wider digits mean fewer passes but more buckets, so the width depends on the number of keys and the bits left to sort.</li>
+      <li><b>Count once.</b> One read of the array builds the histograms for every pass.</li>
+      <li><b>Skip useless passes.</b> If every key has the same digit, that pass can't change the order.</li>
+    </ol>
+  </section>
+
+  <section id="limits">
+    <h2>Where it doesn't help</h2>
+    <ul>
+      <li>At 1,000 keys, plain radix sort is faster. ATLAS hands inputs of up to 2,048 keys to <code>std::stable_sort</code>, and the measurements show that limit is too high.</li>
+      <li>On random keys, where every bit matters, it's only about 5% faster than plain radix sort at 10 million keys.</li>
+      <li>It needs a second buffer as large as the input, and it runs on one thread.</li>
+      <li>All inputs were synthetic. It hasn't been tested on real logs yet.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>By Lolwah Thamer Alenezi, Nourah Almutairi and Farah Alhayek for CCS 501 at Abdullah Al Salem University, 2026.</p>
+  <p><a href="https://github.com/LolwahThamer/ATLAS-Adaptive-Tuned-Log-key-Accelerated-Sorter">View the code on GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

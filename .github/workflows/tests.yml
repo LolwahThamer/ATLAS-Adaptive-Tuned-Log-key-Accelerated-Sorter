@@ -1,0 +1,12 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O2 -Wall -Wextra -o bench src/bench.cpp src/atlas.cpp
+      - run: g++ -std=c++17 -O2 -fsanitize=address,undefined -o test_atlas tests/test_atlas.cpp src/atlas.cpp
+      - run: ./test_atlas
