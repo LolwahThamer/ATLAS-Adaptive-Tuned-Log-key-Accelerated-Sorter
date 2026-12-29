@@ -78,6 +78,3 @@ docs/      the interactive page, served by GitHub Pages
 - It needs a buffer as large as the input and uses one thread.
 - The thresholds were chosen on one machine, and all inputs were synthetic.
 
-## Authors
-
-Lolwah Thamer Alenezi, Nourah Almutairi and Farah Alhayek.
